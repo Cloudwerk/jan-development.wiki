@@ -46,3 +46,72 @@ console.log(myArray[0]); // This is how to access a single element
 myArray.push(11); // This will concat an Element
 myArray.push(["amogus", "sus"]); // We can even mix types and nest Arrays
 ```
+### Objects
+They are similar to structs in C there is only one instance though. Properties are accessed by using dots.
+```js
+let person = {
+	name: "John",
+	age: 30,
+	favouriteNumber: 3,
+        adress: {
+            street: "Main St",
+            city: "Boston"
+        },
+        sayHi(){
+            console.log("Hi");
+        },   // You technically don't need trailing commas
+};
+
+console.log(person.adress.city); // Boston
+person.age = 31; // Happy Birthday
+```
+### References and values
+Function calls are always call by reference!
+```js
+let a = 10;
+let b = a; // This will copy the value
+let c = [1, 2];
+let d = c; // This is a reference!
+d.push(3); // Both c and d will now have 3 as third element
+```
+### Array functions
+```js
+myArray.forEach((number, index) => {
+    console.log(number + " " + index);
+});
+
+const newArray = myArray.map(number => {   // Returns a new array with doubled values
+    return number * 2
+});
+
+const filteredArray = myArray.filter(number => {
+    return number <= 2; // Only values <= 2 will end up in the new array
+});
+
+const n = myArray.find(number => {
+    return number > 2; // Returns the first Element with the value > 2
+});
+
+const containsLargerTwo = a.some(number => {
+    return number > 2; // Returns true, if at least one Element > 2 exists within the array
+});
+
+const containsGreaterTwo = a.every(number => {
+    return number > 2; // Returns true, if all Elements are > 2 within the array
+});
+
+const s = myArray.reduce((sum, number) => {
+    return sum + number; // Returns all values summarized
+}, 0);
+
+const doesInclude = myArray.includes(6); // Returns true if the Array contains a given value
+```
+### String Template Literals
+```js
+let a = "Hello";
+let b = "World";
+
+// These print the same thing
+console.log(a + " " + b);
+console.log(`${a} ${b}`);
+```
