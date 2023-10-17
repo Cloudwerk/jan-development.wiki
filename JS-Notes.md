@@ -146,3 +146,27 @@ class User {
 
 let user = new User("Fred", 15);
 ```
+## Basic DOM
+* Load your scripts in the Head and use the defer tag to wait for the document to be parsed.
+* You can select Elements by using `document.getElementById("myId")` and similar methods, but the query selector is much more flexible.
+    * You can select elements by using CSS selectors with the query selector.
+    * Using data attributes is preffered when using the query selector, to prevent clashes with css
+```js
+const dataAttributeElement = document.querySelector("[data-test]");
+const divsWithClass = document.querySelectorAll(".div-class");
+const input = document.querySelector("body > input[type='text']");
+
+divsWithClass.forEach((div) => (div.style.color = "red")); // This is NOT an array!
+const array = Array.from(divsWithClass); // This is an array
+```
+### Event listeners
+Adding a event listener is easy, just select the element and add the Listener:
+```js
+const form = document.querySelector(`[data-form]`);
+
+form.addEventListener("submit", (e) => {
+	e.preventDefault();
+	console.log("submitted form");
+});
+```
+There are different kinds of events: click, mouseenter, mouseleave, mouseover, focus, blur(losing focus), submit(for forms), rezise
