@@ -1,9 +1,9 @@
 # JS Notes
 This Document outlines some noted I took while doing the Web Dev Simplified Course. I will write down the stuff from each chapter, that I think is important.
 ## Setup
-Download and install [Node.js](https://nodejs.org/en)
-
-Install the VSCode Extension [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) and set it as your default Code Formatter
+1. Download and install [Node.js](https://nodejs.org/en)
+    * If the PowerShell script that installs the additional modules get stuck, check in the VS Installer whether or not the VS Build tools got installed. Also check if python got installed.
+2. Install the VSCode Extension [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) and set it as your default Code Formatter
 ## Functions and scoping
 ### Arrow Functions
 They're basically a shorthand for declaring functions They're somewhat similar declared to variables. They're especially nice when doing a callback.
