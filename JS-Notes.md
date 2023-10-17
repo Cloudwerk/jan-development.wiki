@@ -47,9 +47,9 @@ myArray.push(11); // This will concat an Element
 myArray.push(["amogus", "sus"]); // We can even mix types and nest Arrays
 ```
 ### Objects
-They are similar to structs in C there is only one instance though. Properties are accessed by using dots.
+They are similar to structs in C. Properties are accessed by using dots.
 ```js
-let person = {
+let person = {    // This one is hard to instance
 	name: "John",
 	age: 30,
 	favouriteNumber: 3,
@@ -64,7 +64,22 @@ let person = {
 
 console.log(person.adress.city); // Boston
 person.age = 31; // Happy Birthday
+
+function createPerson(name, age) {    // This will return a new Object, but without a type
+    return { name: name, age: age, human: true }
+}
+
+function Person(name, age) {    // Big first letter to signify that this is a constructor
+    this.name = name;
+    this.age = age;
+    this.human = true;
+}
+
+let perry = createPerson("Perry", 7);
+let fred = new Person("Fred", 15);    // Instances the Object of Type User
 ```
+
+But it's probably better to just use [classes](#classes).
 ### References and values
 Function calls are always call by reference!
 ```js
@@ -114,4 +129,20 @@ let b = "World";
 // These print the same thing
 console.log(a + " " + b);
 console.log(`${a} ${b}`);
+```
+### Classes
+You should probably use Classes instead of [Objects](#Objects).
+```js
+class User {
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+        this.human = true;
+    }
+    printName() {
+        console.log(this.name);
+    }
+}
+
+let user = new User("Fred", 15);
 ```
