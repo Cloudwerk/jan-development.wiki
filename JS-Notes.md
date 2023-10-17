@@ -1,5 +1,5 @@
 # JS Notes
-This Document outlines some noted I took while doing the Web Dev Simplified Course. I will write down the stuff from each chapter, that I think is important.
+This Document outlines some notes I took while doing the Web Dev Simplified Course. I will write down the stuff from each chapter, that I personally think is important. Plus learning purposes and stuff.
 ## Setup
 1. Download and install [Node.js](https://nodejs.org/en)
     * If the PowerShell script that installs the additional modules get stuck, check in the VS Installer whether or not the VS Build tools got installed. Also check if python got installed.
@@ -169,4 +169,7 @@ form.addEventListener("submit", (e) => {
 	console.log("submitted form");
 });
 ```
-There are different kinds of events: click, mouseenter, mouseleave, mouseover, focus, blur(losing focus), submit(for forms), rezise
+There are different kinds of events: click, mouseenter, mouseleave, mouseover, focus, blur(losing focus), submit(for forms), rezise.
+When using Event listeners there is a **big** difference in `this` between arrow and normal functions:
+* Arrow function: `this` is global scope
+* Normal function: `this` is local scope, the scope of the element
